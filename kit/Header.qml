@@ -16,6 +16,9 @@ Item {
   property string say: ""
   property color sayColor: look.dim
   property bool sayBeside: false
+  // A short figure on the big figure's line, right after it ("2h 13m", "21 of 31 GB"):
+  // what the figure needs to be read. Always there when set; the sentence then runs below.
+  property string aside: ""
   readonly property bool sayIsBeside: sayInline.visible
   property string chip: ""
   property color tone: look.accentFill
@@ -78,7 +81,7 @@ Item {
       // Beside the figure only when the whole sentence fits there, with two
       // characters to spare so a figure growing by one does not flip it. It sits on
       // the figure's baseline, below the chip, so it may run under the chip.
-      readonly property bool fits: header.sayBeside && header.say !== ""
+      readonly property bool fits: header.sayBeside && header.say !== "" && header.aside === ""
           && valueText.contentWidth + Style.space(10) + sayInline.implicitWidth + header.look.small * 2 <= width
 
       Text {
@@ -90,6 +93,21 @@ Item {
         font.family: header.look.fontFamily
         font.pixelSize: header.look.heroLarge
         font.bold: true
+        font.features: { "tnum": 1 }
+        elide: Text.ElideRight
+      }
+
+      Text {
+        id: asideInline
+        visible: header.aside !== ""
+        x: valueText.contentWidth + Style.space(10)
+        width: Math.max(0, labels.besideChip - x)
+        anchors.baseline: valueText.baseline
+        textFormat: Text.PlainText
+        text: header.aside
+        color: header.look.dim
+        font.family: header.look.fontFamily
+        font.pixelSize: header.look.body
         font.features: { "tnum": 1 }
         elide: Text.ElideRight
       }

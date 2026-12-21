@@ -47,6 +47,7 @@ Do **not** call the `Look` instance `look`: inside a component that has a `look`
 | `SegmentBar.qml` | What a whole is made of: one split bar and a legend. |
 | `BarChart.qml` | Columns with ticks and a readout that wraps; hover → `columnHovered(i)`. |
 | `StatRow.qml` | A ranked-list line: a name, right-aligned cells in columns, the row's share behind it. |
+| `Steady.qml` | A height that only grows while the popup is open: wrapped text that ticks does not shake the popup. |
 | `Meter.qml`, `InfoPair.qml`, `MoreButton.qml` | A thin meter; a label with a value; "3 more" / "Collapse". |
 | `Contrast.js` | `ratio`, `mix`, `over`, `flatten`, `ensure(fg, bg, min)`. |
 | `I18n.js` | `resolve`, `t`, `plural` (en, ru), `count`, `num`. The widget owns its tables. |
