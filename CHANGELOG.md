@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0
+
+- `Segmented`: a small switch of a few choices, one picked; every segment as wide as `sample` or its
+  widest label, the picked one changes colour only.
+- `Header.trailing`: small controls at the right end of the big figure's line, under the chip.
+- STYLE.md: the bar's label mode is picked with a `Segmented` in the header; list icons have no tile.
+
 ## 2.5.0
 
 - `PopupAnchor`: the popup keeps the place it opened at; a label that changes width on the bar (its
