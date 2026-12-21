@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.1
+
+- `Header`: two lines beside the figure start below the chip instead of running under it (seen in
+  phone: "По кабелю: лучшая картинка" under "Кабель"). One line still sits on the baseline.
+
 ## 2.7.0
 
 - `Header`: no third line. The `aside` and the sentence stand beside the big figure, stacked, ending

@@ -518,6 +518,15 @@ Item {
       tryVerify(function() { return h.implicitHeight > oneRow })
     }
 
+    function test_header_two_lines_beside_the_figure_stay_below_the_chip() {
+      // The phone case: a chip, and a sentence that wraps onto two lines beside the figure.
+      var h = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene,
+                                    { look: skin, width: 330, name: "Phone", value: "A32", say: "По кабелю: лучшая картинка. 83 мс", chip: "Кабель" })
+      tryVerify(function() { return h.sayIsBeside })
+      var chip = h.children[2]
+      verify(h.besideTop >= chip.y + chip.height, h.besideTop + " vs " + (chip.y + chip.height))
+    }
+
     function test_header_mark_is_as_tall_as_the_name_and_figure() {
       var h = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene,
                                     { look: skin, width: 400, name: "Memory", value: "69%", say: "21 of 31 GB", sayBeside: true })
