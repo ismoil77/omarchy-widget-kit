@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1
+
+- `Header`: the mark is as tall as the NAME and the figure together and sits level with them, so
+  the icon and the text read as one block; the glyph grows with it.
+
 ## 2.3.0 — nothing jumps
 
 - `ActionButton.sizeSamples`: the button is as wide as the widest of its labels, so a label that

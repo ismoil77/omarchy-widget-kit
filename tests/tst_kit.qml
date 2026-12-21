@@ -474,5 +474,14 @@ Item {
       h.aside = "12h 59m"
       compare(h.implicitHeight, tall)
     }
+
+    function test_header_mark_is_as_tall_as_the_name_and_figure() {
+      var h = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene,
+                                    { look: skin, width: 400, name: "Memory", value: "69%", say: "21 of 31 GB", sayBeside: true })
+      var mark = h.children[0]
+      verify(mark.width >= mark.block - 1, mark.width + " vs " + mark.block)
+      verify(mark.width <= mark.block + 2)
+      compare(mark.width % 2, 0)
+    }
   }
 }
