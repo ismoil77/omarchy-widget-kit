@@ -15,6 +15,12 @@ Item {
   Kit.Look { id: large; textSize: "LARGE" }
   Kit.Look { id: themedLook; themeColors: ({ green: "#879a39", red: "#d14d41", yellow: "#d0a215" }) }
 
+  Component {
+    id: sidedHeader
+    Kit.Header { look: skin; width: 520; name: "Memory"; value: "38%"; say: "19 of 31 GB"; chip: "calm"
+      nameSide: Rectangle { width: 160; height: 24 } }
+  }
+
   TestCase {
     name: "Kit"
     when: windowShown
@@ -525,6 +531,14 @@ Item {
       tryVerify(function() { return h.sayIsBeside })
       var chip = h.children[2]
       verify(h.besideTop >= chip.y + chip.height, h.besideTop + " vs " + (chip.y + chip.height))
+    }
+
+    function test_header_name_side_sits_on_the_name_line() {
+      var plain = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene,
+                                        { look: skin, width: 520, name: "Memory", value: "38%", say: "19 of 31 GB", chip: "calm" })
+      var h = createTemporaryObject(sidedHeader, scene)
+      verify(h.nameSideRoom > 160)
+      tryCompare(h, "implicitHeight", plain.implicitHeight)
     }
 
     function test_header_mark_is_as_tall_as_the_name_and_figure() {
