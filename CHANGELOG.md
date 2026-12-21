@@ -9,6 +9,7 @@
   `note` puts a quiet word after the name ("×3").
 - `Steady`: a height that only grows while the popup is open, for sentences that wrap differently
   as a figure ticks.
+- `Header.aside`: a short figure on the big figure's line (time left, "21 of 31 GB").
 - `Look.popupWidth`: one popup width for the family (420, scaled with the text).
 
 ## 2.1.2

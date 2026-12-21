@@ -464,5 +464,15 @@ Item {
       verify(skin.popupWidth >= 400)
       verify(big.popupWidth > skin.popupWidth)
     }
+
+    function test_header_aside_sits_beside_the_figure_and_keeps_the_sentence_below() {
+      var h = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene,
+                                    { look: skin, width: 400, name: "AI", value: "45%", aside: "2h 13m", say: "Max · updated now", sayBeside: true })
+      verify(h !== null)
+      verify(!h.sayIsBeside)
+      var tall = h.implicitHeight
+      h.aside = "12h 59m"
+      compare(h.implicitHeight, tall)
+    }
   }
 }
