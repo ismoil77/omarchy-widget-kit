@@ -1,5 +1,10 @@
 # Changelog
 
+## Docs (after 2.7.3, no code change)
+
+- STYLE.md: the header is two lines. Plan, account and "updated …" go on a quiet line above the
+  Signature; a sentence runs below the figure only for an error or "loading".
+
 ## 2.7.3
 
 - `Header`: the mark's size comes from the fonts, not from the laid-out figure: no more
