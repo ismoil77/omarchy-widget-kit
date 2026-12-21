@@ -1,0 +1,47 @@
+# The family template
+
+Every ismoil widget looks and behaves the same way. `check-style.sh` checks the rules a script can
+see; the rest are for review. Change a rule here first, then the kit, then the widgets.
+
+## Bar
+
+- Icon and label: `BarIconButton { slotSize: Style.bar.iconSlot }`. Omarchy 4.6 adds the label's width
+  itself (`fixedWidth = slotSize + labelExtent`), so a widget never adds it again.
+- The bar is as wide as its text: no width reserved for "100%" or "00.0G". Figures use tabular digits.
+- No glyph-only buttons on the bar.
+
+## Popup frame
+
+- Width: `skin.popupWidth` (420 × text size). A popup that lists apps or processes may use
+  `skin.popupWidthWide` (560 × text size). No other number.
+- The content is a `Flickable` with `Kit.ScrollFade { anchors.fill: scroller; flick: scroller }` over it.
+- One `Column`, `spacing: Style.space(12)`, in this order: `Kit.Header`, cards (`Kit.Section`,
+  `Kit.Card`, `Kit.Tile`, `Kit.TileRow`), `Kit.ActionRow`, `Kit.Signature` last.
+
+## Header
+
+- Always `Kit.Header`: the mark is as tall as the NAME and the big figure together, level with them.
+- The big figure is one number. A short helper figure goes in `aside` or `sayBeside`, the sentence
+  below. The chip says the state in one word.
+
+## Type and colour
+
+- Sizes only from the Look: `skin.small` (13+), `skin.body`, `skin.strong`, `skin.big`, `skin.hero`,
+  `skin.heroLarge`. No pixel numbers in the popup.
+- Colours only from the Look (`ink`, `dim`, `accent*`, `good/warn/bad` and their `…Text`): they are
+  held to contrast. CAPTIONS are upper case, bold, letter-spaced, `skin.dim`.
+
+## Nothing jumps
+
+- Numbers: `font.features: { "tnum": 1 }`.
+- Hover, press and selection change colour, never weight or size: no `font.bold` bound to a state.
+- A button whose label changes: `sizeSamples` with every label. Buttons side by side: `Kit.ActionRow`,
+  not `Flow`, when they fit on one line.
+- Text that wraps and ticks: hold its height with `Kit.Steady`; a line that comes and goes keeps its place.
+- What appears on hover takes the place of what it replaces (same width), it does not push.
+- List rows have one height; icons in a list are `Kit.AppIcon { framed: true }`, one size.
+
+## Code
+
+- `kit/` is a copy: change it in omarchy-widget-kit and run `./sync.sh <widget>`.
+- Check after `omarchy restart shell`, not after a hot reload.

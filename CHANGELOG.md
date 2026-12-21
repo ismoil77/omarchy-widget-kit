@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.0 — the template
+
+- `docs/STYLE.md`: the family's rules in one place (bar, popup frame, header, type, nothing jumps).
+- `check-style.sh <widget>`: checks what a script can see — kit copy, popup width, Header,
+  Signature, ScrollFade, Omarchy 4.6 bar width, pixel sizes, bold that follows a state, buttons in a Flow.
+- `Look.popupWidthWide` (560 × text size) for popups that list apps or processes.
+
 ## 2.3.1
 
 - `Header`: the mark is as tall as the NAME and the figure together and sits level with them, so
