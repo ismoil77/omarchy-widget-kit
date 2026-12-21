@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.2
+
+- STYLE.md: the bar's label mode is a `Segmented` in a small "ON THE BAR" section above the buttons,
+  not in `Header.trailing`: there it pushed the words to a third line.
+
 ## 2.7.1
 
 - `Header`: two lines beside the figure start below the chip instead of running under it (seen in

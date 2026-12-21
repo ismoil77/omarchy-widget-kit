@@ -31,8 +31,9 @@ see; the rest are for review. Change a rule here first, then the kit, then the w
   keep `say` short ("saved, 14% of tokens", "21 of 31 GB · 9.6 free"). Never `sayBeside: false`,
   never a Text of your own under the Header.
 
-- What the bar shows (a label mode) is picked with a `Kit.Segmented` in `Header.trailing`, at the
-  top, not with a button at the bottom. Its segments show what the bar would show ("8.9G", "71%").
+- What the bar shows (a label mode) is picked with a `Kit.Segmented` in a small `Kit.Section`
+  "ON THE BAR" just above the action buttons, not in the header (four segments push the words to a
+  third line) and not with one big button. Its segments show what the bar would show ("8.9G", "71%").
 
 ## Type and colour
 
