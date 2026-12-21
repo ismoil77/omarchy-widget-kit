@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.1
+
+- `Header.nameSide` never starts above the header's top: a scroller's clip cut the switch's top edge.
+
 ## 2.8.0
 
 - `Header.nameSide`: small controls on the NAME's line, right after it, level with the chip. The
