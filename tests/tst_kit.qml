@@ -538,6 +538,8 @@ Item {
                                         { look: skin, width: 520, name: "Memory", value: "38%", say: "19 of 31 GB", chip: "calm" })
       var h = createTemporaryObject(sidedHeader, scene)
       verify(h.nameSideRoom > 160)
+      var side = h.nameSide[0]
+      verify(side.mapToItem(h, 0, 0).y >= 0)
       tryCompare(h, "implicitHeight", plain.implicitHeight)
     }
 
