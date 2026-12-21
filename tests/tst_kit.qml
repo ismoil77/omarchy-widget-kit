@@ -304,9 +304,9 @@ Item {
       tryVerify(function() { return h.sayIsBeside })
       h.sayBeside = false
       verify(!h.sayIsBeside)
-      // Too long for the figure's line: it goes below, as without sayBeside.
+      // Too long for two lines beside the figure: it goes below, as without sayBeside.
       h.sayBeside = true
-      h.say = "a sentence much too long to sit beside the figure on one line of this header"
+      h.say = "a sentence much too long to sit beside the figure on one line of this header, nor on two lines of it, however wide the popup is made by the user, so it goes below"
       verify(!h.sayIsBeside)
     }
 
@@ -494,14 +494,28 @@ Item {
       verify(big.popupWidth > skin.popupWidth)
     }
 
-    function test_header_aside_sits_beside_the_figure_and_keeps_the_sentence_below() {
+    function test_header_aside_and_a_short_sentence_both_stand_beside_the_figure() {
       var h = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene,
-                                    { look: skin, width: 400, name: "AI", value: "45%", aside: "2h 13m", say: "Max · updated now", sayBeside: true })
+                                    { look: skin, width: 400, name: "AI", value: "45%", aside: "2h 13m", say: "Max · updated now" })
       verify(h !== null)
-      verify(!h.sayIsBeside)
+      tryVerify(function() { return h.sayIsBeside })
       var tall = h.implicitHeight
       h.aside = "12h 59m"
       compare(h.implicitHeight, tall)
+    }
+
+    function test_header_sentence_wraps_beside_the_figure_instead_of_a_third_line() {
+      // The rtk case: a big figure and a sentence a bit longer than one line beside it.
+      var h = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene,
+                                    { look: skin, width: 380, name: "rtk", value: "47,9K", say: "сэкономлено, это 14% токенов", chip: "1 234" })
+      tryVerify(function() { return h.sayIsBeside })
+      var oneRow = h.implicitHeight
+      h.say = "сэкономлено"
+      compare(h.implicitHeight, oneRow)
+      // Three lines' worth: then, and only then, it goes below.
+      h.say = "a sentence much too long to sit beside the figure even when it wraps onto two short lines there, so it goes below"
+      verify(!h.sayIsBeside)
+      tryVerify(function() { return h.implicitHeight > oneRow })
     }
 
     function test_header_mark_is_as_tall_as_the_name_and_figure() {
