@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.0 — nothing jumps
+
+- `ActionButton.sizeSamples`: the button is as wide as the widest of its labels, so a label that
+  changes ("Show details" → "Hide details", "9%" → "10%") moves nothing beside it. Labels use
+  tabular figures.
+- `StatRow`: a picked row no longer turns its name bold (the name widened and the row jumped);
+  `note` puts a quiet word after the name ("×3").
+- `Steady`: a height that only grows while the popup is open, for sentences that wrap differently
+  as a figure ticks.
+- `Look.popupWidth`: one popup width for the family (420, scaled with the text).
+
 ## 2.1.2
 
 - `Header.sayBeside`: the sentence sits on the figure's line, after it, when it fits there (it may run

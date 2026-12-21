@@ -415,5 +415,54 @@ Item {
       verify(Math.abs(cx - 20) <= 0.5, "x " + cx)
       verify(Math.abs(cy - 20) <= 0.5, "y " + cy)
     }
+
+    function test_action_button_is_as_wide_as_its_widest_label() {
+      var b = createTemporaryObject(Qt.createComponent("../kit/ActionButton.qml"), scene,
+                                    { look: skin, text: "Hide", sizeSamples: ["Show all details", "Hide"] })
+      tryVerify(function() { return b.implicitWidth > 0 })
+      var w = b.implicitWidth
+      b.text = "Show all details"
+      compare(b.implicitWidth, w)
+      b.text = "x"
+      compare(b.implicitWidth, w)
+    }
+
+    function test_statrow_highlight_does_not_change_the_name() {
+      var row = createTemporaryObject(rowComponent, scene, { name: "grep", note: "×3" })
+      var name = row.children[2].children[0].children[0]
+      var w = name.width
+      row.highlighted = true
+      compare(name.width, w)
+      verify(!name.font.bold)
+    }
+
+    Component {
+      id: steadyComponent
+      Item {
+        property alias held: s
+        width: 10; height: 10
+        Kit.Steady { id: s; value: 10 }
+      }
+    }
+
+    function test_steady_only_grows_until_hidden() {
+      var box = createTemporaryObject(steadyComponent, scene)
+      var s = box.held
+      compare(s.size, 10)
+      s.value = 30
+      compare(s.size, 30)
+      s.value = 12
+      compare(s.size, 30)
+      box.visible = false
+      compare(s.size, 12)
+      box.visible = true
+      s.value = 11
+      compare(s.size, 12)
+    }
+
+    function test_look_has_one_popup_width() {
+      verify(skin.popupWidth >= 400)
+      verify(big.popupWidth > skin.popupWidth)
+    }
   }
 }
