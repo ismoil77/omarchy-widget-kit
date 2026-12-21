@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.2
+
+- `Header.nameSide`: the figure starts a little below a switch beside the NAME, not touching it
+  ("19,3 ГБ" touched the switch's frame in memory).
+
 ## 2.8.1
 
 - `Header.nameSide` never starts above the header's top: a scroller's clip cut the switch's top edge.

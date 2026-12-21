@@ -540,7 +540,9 @@ Item {
       verify(h.nameSideRoom > 160)
       var side = h.nameSide[0]
       verify(side.mapToItem(h, 0, 0).y >= 0)
-      tryCompare(h, "implicitHeight", plain.implicitHeight)
+      // The figure starts below the switch, not under it.
+      var row = h.children[1].children[1]
+      verify(row.y >= side.y + side.height + 2, row.y + " vs " + (side.y + side.height))
     }
 
     function test_header_mark_is_as_tall_as_the_name_and_figure() {
