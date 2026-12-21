@@ -343,6 +343,35 @@ Item {
       compare(box.fade.below, 0)
     }
 
+    function test_segmented_keeps_one_width_and_reports_the_pick() {
+      var seg = createTemporaryObject(Qt.createComponent("../kit/Segmented.qml"), scene, { look: skin, sample: "00.0G",
+        options: [{ key: "free", text: "8.9G" }, { key: "percent", text: "71%" }], current: "free" })
+      var w = seg.implicitWidth
+      verify(w > 0)
+      seg.options = [{ key: "free", text: "10.1G" }, { key: "percent", text: "9%" }]
+      compare(seg.implicitWidth, w)
+      seg.current = "percent"
+      compare(seg.implicitWidth, w)
+      var spy = createTemporaryObject(spyComponent, scene, { target: seg, signalName: "picked" })
+      seg.picked("free")
+      compare(spy.count, 1)
+    }
+
+    Component { id: spyComponent; SignalSpy {} }
+
+    function test_header_trailing_leaves_room() {
+      var h = createTemporaryObject(headerTrailing, scene)
+      verify(h.trailingRoom > 0)
+    }
+
+    Component {
+      id: headerTrailing
+      Kit.Header {
+        look: skin; width: 500; glyph: "x"; name: "memory"; value: "71%"; chip: "calm"
+        trailing: [Kit.Segmented { look: skin; options: [{ key: "a", text: "A" }]; current: "a" }]
+      }
+    }
+
     function test_framed_app_icon_keeps_its_size() {
       var icon = createTemporaryObject(Qt.createComponent("../kit/AppIcon.qml"), scene, { look: skin, name: "node", size: 30, framed: true })
       compare(icon.implicitWidth, 30)

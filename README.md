@@ -39,6 +39,7 @@ Do **not** call the `Look` instance `look`: inside a component that has a `look`
 | `Section.qml`, `Card.qml` | A raised card with a caption and a hint or controls on the right; `Card` is one without a caption. |
 | `Tile.qml`, `TileRow.qml` | A card with a caption, a big value, a meter with a limit mark, a detail; tiles in a row share one size. |
 | `ScrollFade.qml` | Soft top and bottom edges over a scrolling popup: content fades into the background instead of being cut off. |
+| `Segmented.qml` | A small switch of a few choices, one picked; segments of one width. |
 | `ActionButton.qml`, `ActionRow.qml` | The family's button (`primary`, `selected`, `danger`, `compact`); buttons in a row share the width. The row sets its children's size: do not bind it. |
 | `Signature.qml` | The last line: `ismoil · name`, version on the right. |
 | `Glyph.qml` | An icon glyph centred on its ink, not on its character cell. |

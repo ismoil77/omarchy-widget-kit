@@ -27,6 +27,9 @@ see; the rest are for review. Change a rule here first, then the kit, then the w
 - The big figure is one number. A short helper figure goes in `aside` or `sayBeside`, the sentence
   below. The chip says the state in one word.
 
+- What the bar shows (a label mode) is picked with a `Kit.Segmented` in `Header.trailing`, at the
+  top, not with a button at the bottom. Its segments show what the bar would show ("8.9G", "71%").
+
 ## Type and colour
 
 - Sizes only from the Look: `skin.small` (13+), `skin.body`, `skin.strong`, `skin.big`, `skin.hero`,
@@ -42,7 +45,8 @@ see; the rest are for review. Change a rule here first, then the kit, then the w
   not `Flow`, when they fit on one line.
 - Text that wraps and ticks: hold its height with `Kit.Steady`; a line that comes and goes keeps its place.
 - What appears on hover takes the place of what it replaces (same width), it does not push.
-- List rows have one height; icons in a list are `Kit.AppIcon { framed: true }`, one size.
+- List rows have one height; icons in a list are `Kit.AppIcon`, one size, no tile behind them
+  (the owner: "do not wrap them, just make them bigger").
 
 ## Code
 
