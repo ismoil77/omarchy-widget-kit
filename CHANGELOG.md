@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.3
+
+- `Header`: the mark's size comes from the fonts, not from the laid-out figure: no more
+  "Binding loop detected for property width" on the figure (seen in memory).
+
 ## 2.7.2
 
 - STYLE.md: the bar's label mode is a `Segmented` in a small "ON THE BAR" section above the buttons,
