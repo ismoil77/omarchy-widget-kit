@@ -30,10 +30,14 @@ see; the rest are for review. Change a rule here first, then the kit, then the w
   under an `aside`) and ends them on its baseline. Only a sentence too long for that goes below, so
   keep `say` short ("saved, 14% of tokens", "21 of 31 GB · 9.6 free"). Never `sayBeside: false`,
   never a Text of your own under the Header.
+- The header is two lines: the NAME, then the figure with its words. What is about the account or
+  the data, not the figure, is not the header's: the plan goes beside the NAME ("CLAUDE · ULTRA"),
+  "updated 14:53" on one quiet line (`skin.small`, `skin.dim`) right above `Kit.Signature`. A
+  sentence may run below the figure only to say something is wrong or still loading.
 
-- What the bar shows (a label mode) is picked with a `Kit.Segmented` in a small `Kit.Section`
-  "ON THE BAR" just above the action buttons, not in the header (four segments push the words to a
-  third line) and not with one big button. Its segments show what the bar would show ("8.9G", "71%").
+- What the bar shows (a label mode) is picked with a `Kit.Segmented` in `Header.nameSide`, on the
+  NAME's line right after it, level with the chip; never a row or a button of its own. Its segments
+  show what the bar would show ("19.3G", "38%").
 
 ## Type and colour
 

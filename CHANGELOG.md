@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.0
+
+- `Header.nameSide`: small controls on the NAME's line, right after it, level with the chip. The
+  bar's label switch goes there: the header stays two lines, no row of its own. STYLE.md says so.
+
 ## Docs (after 2.7.3, no code change)
 
 - STYLE.md: the header is two lines. Plan, account and "updated …" go on a quiet line above the
