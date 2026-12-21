@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0
+
+- `PopupAnchor`: the popup keeps the place it opened at; a label that changes width on the bar (its
+  own or a neighbour's) no longer moves it. From memory 2.2.3. STYLE.md and check-style.sh require it.
+
 ## 2.4.0 — the template
 
 - `docs/STYLE.md`: the family's rules in one place (bar, popup frame, header, type, nothing jumps).
