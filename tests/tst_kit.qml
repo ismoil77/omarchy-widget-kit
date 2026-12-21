@@ -299,6 +299,34 @@ Item {
       verify(h.implicitHeight > 0)
     }
 
+    function test_header_puts_the_sentence_beside_the_figure_when_it_fits() {
+      var h = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene, { look: skin, width: 600, glyph: "x", name: "memory", value: "73%", say: "21 GB used of 31", chip: "ok", sayBeside: true })
+      tryVerify(function() { return h.sayIsBeside })
+      h.sayBeside = false
+      verify(!h.sayIsBeside)
+      // Too long for the figure's line: it goes below, as without sayBeside.
+      h.sayBeside = true
+      h.say = "a sentence much too long to sit beside the figure on one line of this header"
+      verify(!h.sayIsBeside)
+    }
+
+    function test_tile_detail_lines_keep_its_height() {
+      var t = createTemporaryObject(Qt.createComponent("../kit/Tile.qml"), scene, { look: skin, width: 200, caption: "cache", value: "7 GB", detail: "short", detailLines: 2 })
+      var h = t.implicitHeight
+      t.detail = "a much longer detail that wraps onto two lines and then a third and a fourth"
+      compare(t.implicitHeight, h)
+      t.detail = ""
+      compare(t.implicitHeight, h)
+      t.aside = "↓641k/s"
+      compare(t.implicitHeight, h)
+    }
+
+    function test_framed_app_icon_keeps_its_size() {
+      var icon = createTemporaryObject(Qt.createComponent("../kit/AppIcon.qml"), scene, { look: skin, name: "node", size: 30, framed: true })
+      compare(icon.implicitWidth, 30)
+      compare(icon.corner, Math.round(30 * 0.28))
+    }
+
     Component {
       id: sectionComponent
       Kit.Section {

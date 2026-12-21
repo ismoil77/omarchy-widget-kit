@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.2
+
+- `Header.sayBeside`: the sentence sits on the figure's line, after it, when it fits there (it may run
+  under the chip, which is above that line); otherwise below, as before. Off by default, so other
+  widgets do not change.
+- `AppIcon.framed`: a real icon sits in a rounded tile of the letter tile's size and corners, so all
+  icons in a list have one shape. Off by default.
+- `Tile.aside`: a short live figure on the caption's line, right-aligned; it changes nothing else in
+  the tile when it changes.
+- `Tile.detailLines`: the detail keeps that many lines, so a changing detail does not change the
+  tile's height.
+
 ## 2.1.0 — audit
 
 - Rows: `ActionRow` no longer forces its height (a closed popup measured 0 and resized on every open),
