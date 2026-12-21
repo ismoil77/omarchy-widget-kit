@@ -42,6 +42,7 @@ for f in qml:
         if "popupAnchor" not in l: err(f"{f}:{n} the popup hangs from the bar button: use Kit.PopupAnchor so it does not jump")
     if "KeyboardPanel" in src and "Kit.PopupAnchor" not in src: err(f"{f}: no Kit.PopupAnchor")
     if "Kit.Header" not in src: err(f"{f}: no Kit.Header")
+    for n, l in find(r"sayBeside:\s*false"): err(f"{f}:{n} sayBeside: false: the words stand beside the figure, no third line")
     if "Kit.Signature" not in src: err(f"{f}: no Kit.Signature")
     if "Flickable" in src and "Kit.ScrollFade" not in src: err(f"{f}: a scrolling popup needs Kit.ScrollFade")
     for n, l in find(r"font\.pixelSize:\s*\d"): err(f"{f}:{n} pixel size as a number: use skin.small/body/strong/big/hero")

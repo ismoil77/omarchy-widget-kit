@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0
+
+- `Header`: no third line. The `aside` and the sentence stand beside the big figure, stacked, ending
+  on its baseline; the sentence wraps there onto two lines (one under an `aside`) and goes below only
+  when even that is too little. `sayBeside` is on by default. STYLE.md and check-style.sh forbid
+  `sayBeside: false`.
+
 ## 2.6.0
 
 - `Segmented`: a small switch of a few choices, one picked; every segment as wide as `sample` or its

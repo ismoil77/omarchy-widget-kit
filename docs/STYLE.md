@@ -24,8 +24,12 @@ see; the rest are for review. Change a rule here first, then the kit, then the w
 ## Header
 
 - Always `Kit.Header`: the mark is as tall as the NAME and the big figure together, level with them.
-- The big figure is one number. A short helper figure goes in `aside` or `sayBeside`, the sentence
-  below. The chip says the state in one word.
+- The big figure is one number. The chip says the state in one word.
+- No third line: what explains the figure stands beside it, on its line. A short helper figure goes
+  in `aside`, the sentence in `say`; the kit stacks them right of the figure (two lines at most, one
+  under an `aside`) and ends them on its baseline. Only a sentence too long for that goes below, so
+  keep `say` short ("saved, 14% of tokens", "21 of 31 GB · 9.6 free"). Never `sayBeside: false`,
+  never a Text of your own under the Header.
 
 - What the bar shows (a label mode) is picked with a `Kit.Segmented` in `Header.trailing`, at the
   top, not with a button at the bottom. Its segments show what the bar would show ("8.9G", "71%").
