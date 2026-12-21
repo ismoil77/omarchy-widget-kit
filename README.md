@@ -11,7 +11,8 @@ one. Instead each widget carries a copy of `kit/`, and `sync.sh` keeps the copie
 ./sync.sh ~/.config/omarchy/plugins/ismoil.rtk      # copies kit/ into <widget>/kit/ and stamps kit/VERSION
 ```
 
-Edit the kit here, run `tests/run.sh`, bump `VERSION`, sync the widgets that use it. Never edit a
+Edit the kit here, run `tests/run.sh`, bump `VERSION`, sync the widgets that use it, and run
+`./check-style.sh <widget>` against the rules in [docs/STYLE.md](docs/STYLE.md). Never edit a
 widget's `kit/` by hand.
 
 ## Use it
