@@ -38,6 +38,9 @@ for f in qml:
         if "Metrics" in l or "canvasSize" in l: err(f"{f}:{n} slotSize adds the label's width; Omarchy 4.6 already does: use Style.bar.iconSlot")
     for n, l in find(r"contentWidth:\s*panel\.fittedContentWidth"):
         if "skin.popupWidth" not in l: err(f"{f}:{n} popup width must be skin.popupWidth or skin.popupWidthWide")
+    for n, l in find(r"anchorItem:"):
+        if "popupAnchor" not in l: err(f"{f}:{n} the popup hangs from the bar button: use Kit.PopupAnchor so it does not jump")
+    if "KeyboardPanel" in src and "Kit.PopupAnchor" not in src: err(f"{f}: no Kit.PopupAnchor")
     if "Kit.Header" not in src: err(f"{f}: no Kit.Header")
     if "Kit.Signature" not in src: err(f"{f}: no Kit.Signature")
     if "Flickable" in src and "Kit.ScrollFade" not in src: err(f"{f}: a scrolling popup needs Kit.ScrollFade")

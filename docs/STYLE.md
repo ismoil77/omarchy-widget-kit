@@ -12,6 +12,9 @@ see; the rest are for review. Change a rule here first, then the kit, then the w
 
 ## Popup frame
 
+- The popup hangs from `Kit.PopupAnchor { target: button; open: root.opened }`, never from the bar
+  button itself: the shell re-centres a popup whenever its anchor moves or changes width (this
+  widget's label, or a neighbour's), so an open popup would jump.
 - Width: `skin.popupWidth` (420 × text size). A popup that lists apps or processes may use
   `skin.popupWidthWide` (560 × text size). No other number.
 - The content is a `Flickable` with `Kit.ScrollFade { anchors.fill: scroller; flick: scroller }` over it.
