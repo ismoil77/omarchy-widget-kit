@@ -321,6 +321,28 @@ Item {
       compare(t.implicitHeight, h)
     }
 
+    Component {
+      id: fadeComponent
+      Item {
+        width: 200; height: 100
+        property alias flick: flick
+        property alias fade: fade
+        Flickable { id: flick; anchors.fill: parent; contentHeight: 400; Item { width: 200; height: 400 } }
+        Kit.ScrollFade { id: fade; anchors.fill: flick; flick: flick; size: 20 }
+      }
+    }
+
+    function test_scroll_fade_shows_only_where_something_is_hidden() {
+      var box = createTemporaryObject(fadeComponent, scene)
+      compare(box.fade.above, 0)
+      compare(box.fade.below, 1)
+      box.flick.contentY = 10
+      compare(box.fade.above, 0.5)
+      box.flick.contentY = 300
+      compare(box.fade.above, 1)
+      compare(box.fade.below, 0)
+    }
+
     function test_framed_app_icon_keeps_its_size() {
       var icon = createTemporaryObject(Qt.createComponent("../kit/AppIcon.qml"), scene, { look: skin, name: "node", size: 30, framed: true })
       compare(icon.implicitWidth, 30)

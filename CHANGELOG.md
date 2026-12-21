@@ -11,6 +11,8 @@
   the tile when it changes.
 - `Tile.detailLines`: the detail keeps that many lines, so a changing detail does not change the
   tile's height.
+- `ScrollFade`: content of a scrolling popup fades into the background at the top (once scrolled)
+  and at the bottom (while more is below), instead of a hard cut.
 
 ## 2.1.0 — audit
 
