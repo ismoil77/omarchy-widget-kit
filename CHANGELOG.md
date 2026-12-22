@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.3
+
+- `ActionButton` measures the text's advance, not its ink: labels such as «Выгрузить» and
+  «Не предлагать» lost their last letters to "…" though there was room.
+
 ## 2.8.2
 
 - `Header.nameSide`: the figure starts a little below a switch beside the NAME, not touching it
