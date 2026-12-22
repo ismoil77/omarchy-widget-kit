@@ -23,7 +23,8 @@ see; the rest are for review. Change a rule here first, then the kit, then the w
 
 ## Header
 
-- Always `Kit.Header`: the mark is as tall as the NAME and the big figure together, level with them.
+- Always `Kit.Header`: the mark is as tall as the NAME's line and the big figure together, level with
+  them. The mark and its glyph are the same size in every widget: never size them yourself.
 - The big figure is one number. The chip says the state in one word.
 - No third line: what explains the figure stands beside it, on its line. A short helper figure goes
   in `aside`, the sentence in `say`; the kit stacks them right of the figure (two lines at most, one
