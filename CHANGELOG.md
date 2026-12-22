@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.9.0
+
+- `Header`: the square and the glyph in it are the same size in every widget. The top line is as
+  tall with a switch as without one, and `Glyph.fit` sizes the drawing itself, because icon fonts
+  draw some glyphs smaller than others.
+- `Header`: the NAME, the switch and the chip share one middle. The NAME used to stand above it.
+- `Segmented`: each choice has its own `sample`, so the room around "64%" is the same as around
+  "11.1G". The digits stand in the middle of the pill.
+
 ## 2.8.3
 
 - `ActionButton` measures the text's advance, not its ink: labels such as «Выгрузить» and

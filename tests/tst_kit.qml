@@ -545,6 +545,36 @@ Item {
       verify(row.y >= side.y + side.height + 2, row.y + " vs " + (side.y + side.height))
     }
 
+    function test_header_mark_and_glyph_are_the_same_size_in_every_widget() {
+      var make = function(glyph, extra) {
+        var p = { look: skin, width: 520, glyph: glyph, name: "Memory", value: "38%" }
+        for (var k in extra) p[k] = extra[k]
+        return createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene, p)
+      }
+      var plain = make("M", {}), chip = make("o", { chip: "calm" }), sided = createTemporaryObject(sidedHeader, scene)
+      compare(chip.children[0].width, plain.children[0].width)
+      compare(sided.children[0].width, plain.children[0].width)
+      var side = function(h) { var ink = h.children[0].children[0].ink; return Math.max(ink.width, ink.height) }
+      fuzzyCompare(side(plain), plain.children[0].width / 2, 1.5)
+      fuzzyCompare(side(chip), side(plain), 1.5)
+    }
+
+    function test_header_name_switch_and_chip_share_one_middle() {
+      var h = createTemporaryObject(sidedHeader, scene)
+      var middle = function(item) { return item.mapToItem(h, 0, item.height / 2).y }
+      fuzzyCompare(middle(h.nameSide[0]), middle(h.children[2]), 1)
+      fuzzyCompare(middle(h.nameSide[0]), h.topLine / 2, 1)
+    }
+
+    function test_segmented_gives_every_label_the_same_room() {
+      var seg = createTemporaryObject(Qt.createComponent("../kit/Segmented.qml"), scene, { look: skin, current: "a",
+        options: [{ key: "a", text: "11.1G", sample: "00.0G" }, { key: "b", text: "64%", sample: "00%" }] })
+      var cells = seg.children[0].children
+      var room = function(cell) { return cell.width - cell.children[0].implicitWidth }
+      fuzzyCompare(room(cells[0]), room(cells[1]), 1)
+      verify(cells[1].width < cells[0].width)
+    }
+
     function test_header_mark_is_as_tall_as_the_name_and_figure() {
       var h = createTemporaryObject(Qt.createComponent("../kit/Header.qml"), scene,
                                     { look: skin, width: 400, name: "Memory", value: "69%", say: "21 of 31 GB", sayBeside: true })
