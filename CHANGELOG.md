@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.1
+
+- `ActionButton`, `Segmented`: hover no longer looks pressed for a moment. The fade started from
+  `"transparent"`, which is black with no alpha, so it passed a dark grey; it now starts from the
+  hover colour with no alpha. STYLE.md and check-style.sh say so.
+
 ## 2.9.0
 
 - `Header`: the square and the glyph in it are the same size in every widget. The top line is as

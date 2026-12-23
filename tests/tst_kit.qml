@@ -411,6 +411,19 @@ Item {
       }
     }
 
+    Component { id: plainButtonComponent; Kit.ActionButton { look: skin; text: "Plain" } }
+
+    // Hover fades from the clear colour to surfaceHover. The clear colour must be the
+    // hover colour itself with no alpha, not black: from black the fade passes a dark
+    // grey, and the button looks pressed for a moment.
+    function test_button_hover_fades_from_its_own_colour_not_black() {
+      var b = createTemporaryObject(plainButtonComponent, scene)
+      compare(b.fillColor.a, 0)
+      fuzzyCompare(b.fillColor.r, skin.surfaceHover.r, 0.01)
+      fuzzyCompare(b.fillColor.g, skin.surfaceHover.g, 0.01)
+      fuzzyCompare(b.fillColor.b, skin.surfaceHover.b, 0.01)
+    }
+
     function test_action_row_shares_width_and_buttons_click() {
       var r = createTemporaryObject(actionRowComponent, scene)
       tryCompare(r.first, "width", (300 - r.spacing) / 2)
