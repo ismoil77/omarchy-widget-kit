@@ -51,6 +51,9 @@ see; the rest are for review. Change a rule here first, then the kit, then the w
 
 - Numbers: `font.features: { "tnum": 1 }`.
 - Hover, press and selection change colour, never weight or size: no `font.bold` bound to a state.
+- A colour that fades in on hover starts from the same colour with no alpha
+  (`Util.alpha(look.surfaceHover, 0)`), never `"transparent"`: that is black with no alpha,
+  so the fade passes a dark grey and the button looks pressed before the hover colour.
 - A button whose label changes: `sizeSamples` with every label. Buttons side by side: `Kit.ActionRow`,
   not `Flow`, when they fit on one line.
 - Text that wraps and ticks: hold its height with `Kit.Steady`; a line that comes and goes keeps its place.

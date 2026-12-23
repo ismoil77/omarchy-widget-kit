@@ -43,6 +43,8 @@ for f in qml:
     if "KeyboardPanel" in src and "Kit.PopupAnchor" not in src: err(f"{f}: no Kit.PopupAnchor")
     if "Kit.Header" not in src: err(f"{f}: no Kit.Header")
     for n, l in find(r"sayBeside:\s*false"): err(f"{f}:{n} sayBeside: false: the words stand beside the figure, no third line")
+    for n, l in find(r'(containsMouse|hovered|selected|pressed|highlighted).*"transparent"|"transparent".*(containsMouse|hovered)'):
+        err(f"{f}:{n} a state fades from \"transparent\" (black): it flashes dark first; use Util.alpha(<the hover colour>, 0)")
     if "Kit.Signature" not in src: err(f"{f}: no Kit.Signature")
     if "Flickable" in src and "Kit.ScrollFade" not in src: err(f"{f}: a scrolling popup needs Kit.ScrollFade")
     for n, l in find(r"font\.pixelSize:\s*\d"): err(f"{f}:{n} pixel size as a number: use skin.small/body/strong/big/hero")
